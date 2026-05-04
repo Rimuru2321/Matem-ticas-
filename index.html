@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+<title>Traslación y Rotación en el Plano Cartesiano</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="hero">
+  <div class="badge">📐 Guía Completa · Matemáticas</div>
+  <h1>Traslación y Rotación<br>en el Plano Cartesiano</h1>
+  <p>Todo lo que necesitas saber para el debate: definiciones, fórmulas, propiedades y ejercicios resueltos.</p>
+</div>
+
+<div class="toc">
+  <a href="#s1"><span class="toc-num">1</span> ¿Qué es la traslación?</a>
+  <a href="#s2"><span class="toc-num">2</span> ¿Qué es la rotación?</a>
+  <a href="#s3"><span class="toc-num">3</span> ¿Cómo rotar figuras?</a>
+  <a href="#s4"><span class="toc-num">4</span> Elementos de la traslación</a>
+  <a href="#s5"><span class="toc-num">5</span> Cambio de coordenadas</a>
+  <a href="#s6"><span class="toc-num">6</span> Trasladar una figura</a>
+  <a href="#s7"><span class="toc-num">7</span> Rotación 90°, 180° y 360°</a>
+  <a href="#s8"><span class="toc-num">8</span> Dirección de rotación</a>
+  <a href="#s9"><span class="toc-num">9</span> ¿Cambia tamaño o forma?</a>
+</div>
+
+<main>
+
+<section class="section" id="s1">
+  <div class="section-header">
+    <div class="color-bar bar-blue"></div>
+    <div>
+      <div class="sec-num">01 / TRASLACIÓN</div>
+      <h2>¿Qué es la Traslación en el Plano Cartesiano?</h2>
+    </div>
+  </div>
+
+  <div class="def-box">
+    <h4>Definición</h4>
+    <p>La <strong>traslación</strong> es una transformación geométrica que desplaza (mueve) todos los puntos de una figura la misma distancia y en la misma dirección, sin rotarla ni cambiar su forma o tamaño. La figura resultante es idéntica a la original pero en una posición diferente del plano.</p>
+  </div>
+
+  <div class="card">
+    <p>Imagina que tienes un triángulo dibujado en papel cuadriculado. Si tomas ese triángulo y lo deslizas hacia la derecha 3 casillas y hacia arriba 2 casillas <strong>sin girarlo ni deformarlo</strong>, eso es una traslación.</p>
+    <p>Cada punto de la figura viaja exactamente la misma distancia y en la misma dirección. El punto A llega a A', el B llega a B', y el C llega a C'.</p>
+  </div>
+
+  <div class="formula-box">
+    <div class="label">Notación matemática</div>
+    <div class="formula">T(a, b): (x, y) → (x + a, y + b)</div>
+  </div>
+
+  <div class="grid-2">
+    <div class="key-point">
+      <div class="key-dot dot-blue"></div>
+      <div><strong>Isometría:</strong> La traslación conserva distancias, ángulos, forma y tamaño.</div>
+    </div>
+    <div class="key-point">
+      <div class="key-dot dot-blue"></div>
+      <div><strong>Vector de traslación:</strong> Define cuánto se mueve en x y en y.</div>
+    </div>
+    <div class="key-point">
+      <div class="key-dot dot-blue"></div>
+      <div><strong>Imagen:</strong> La figura nueva se llama "imagen" y se indica con prima (A').</div>
+    </div>
+    <div class="key-point">
+      <div class="key-dot dot-blue"></div>
+      <div><strong>Paralelas:</strong> Las figuras original e imagen son siempre paralelas entre sí.</div>
+    </div>
+  </div>
+
+  <div class="canvas-wrap">
+    <canvas id="c1" width="460" height="300"></canvas>
+  </div>
+
+  <div class="exercise-box">
+    <div class="exercise-header">
+      <div class="exercise-tag">Ejercicio 01</div>
+      <div class="exercise-title">Identificación de Traslación</div>
+    </div>
+    <div class="exercise-body">
+      <p>Un triángulo tiene sus vértices en A(1, 1), B(4, 1) y C(2, 4). Se aplica la traslación T(3, -2).</p>
+      <ol>
+        <li>¿Cuáles son las nuevas coordenadas de cada vértice?</li>
+        <li>¿El tamaño del triángulo cambia?</li>
+        <li>¿En qué dirección se movió la figura?</li>
+      </ol>
+      <div class="answer-toggle" onclick="toggle(this)">▶ Ver solución</div>
+      <div class="answer-content">
+        <p>Aplicamos T(3, -2): sumamos 3 a cada x y restamos 2 a cada y.</p>
+        <p class="mono">A(1,1) → A'(1+3, 1-2) = A'(4, -1)</p>
+        <p class="mono">B(4,1) → B'(4+3, 1-2) = B'(7, -1)</p>
+        <p class="mono">C(2,4) → C'(2+3, 4-2) = C'(5, 2)</p>
+        <p>✔ El tamaño NO cambia. La figura se desplazó <strong>3 unidades a la derecha</strong> y <strong>2 unidades hacia abajo</strong>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="section" id="s2">
+  <div class="section-header">
+    <div class="color-bar bar-teal"></div>
+    <div>
+      <div class="sec-num">02 / ROTACIÓN</div>
+      <h2>¿Qué es la Rotación en el Plano Cartesiano?</h2>
+    </div>
+  </div>
+
+  <div class="def-box teal">
+    <h4>Definición</h4>
+    <p>La <strong>rotación</strong> es una transformación geométrica que gira todos los puntos de una figura un determinado ángulo alrededor de un punto fijo llamado <strong>centro de rotación</strong>. La figura mantiene su forma y tamaño exactos, solo cambia su orientación o posición.</p>
+  </div>
+
+  <div class="card">
+    <p>Piensa en el movimiento de las manecillas de un reloj: todas se mueven girando alrededor de un punto central. Ese mismo principio aplica en la rotación geométrica.</p>
+    <p>A diferencia de la traslación (que desliza), la rotación <strong>gira</strong> la figura. Necesitamos saber: cuánto se gira (ángulo) y desde dónde se gira (centro).</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="def-box teal" style="margin:0">
+      <h4>Centro de Rotación</h4>
+      <p>El punto fijo alrededor del cual toda la figura gira. Generalmente es el origen (0,0), pero puede ser cualquier punto.</p>
+    </div>
+    <div class="def-box teal" style="margin:0">
+      <h4>Ángulo de Rotación</h4>
+      <p>La medida del giro expresada en grados (°). Puede ser 90°, 180°, 270°, 360° u otro valor cualquiera.</p>
+    </div>
+  </div>
+
+  <div class="canvas-wrap">
+    <canvas id="c2" width="460" height="300"></canvas>
+  </div>
+
+  <div class="exercise-box">
+    <div class="exercise-header">
+      <div class="exercise-tag">Ejercicio 02</div>
+      <div class="exercise-title">Identificación de Rotación</div>
+    </div>
+    <div class="exercise-body">
+      <p>Dado el punto P(3, 2), aplica una rotación de 90° en sentido antihorario alrededor del origen (0,0).</p>
+      <ol>
+        <li>¿Cuál es la fórmula para una rotación de 90° antihorario?</li>
+        <li>¿Cuáles son las nuevas coordenadas de P?</li>
+      </ol>
+      <div class="answer-toggle" onclick="toggle(this)">▶ Ver solución</div>
+      <div class="answer-content">
+        <p>Para rotación de 90° antihorario: <span class="mono">(x, y) → (-y, x)</span></p>
+        <p class="mono">P(3, 2) → P'(-2, 3)</p>
+        <p>✔ El punto se movió girando 90° hacia la izquierda alrededor del origen. La distancia al origen es la misma (√13).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+  <div class="section-header">
+    <div class="color-bar bar-purple"></div>
+    <div>
+      <div class="sec-num">03 / PROCEDIMIENTO</div>
+      <h2>¿Cómo Podemos Rotar Figuras en el Plano Cartesiano?</h2>
+    </div>
+  </div>
+
+  <div class="def-box purple">
+    <h4>Proceso General</h4>
+    <p>Para rotar una figura se aplica la fórmula de rotación a <strong>cada uno de sus vértices</strong> por separado, y luego se unen los nuevos puntos para formar la imagen rotada.</p>
+  </div>
+
+  <div class="card">
+    <h3>Pasos para rotar una figura</h3>
+    <ol class="step-list">
+      <li>Identifica el <strong>ángulo</strong> de rotación y la <strong>dirección</strong> (horario / antihorario).</li>
+      <li>Identifica el <strong>centro de rotación</strong> (normalmente el origen).</li>
+      <li>Aplica la <strong>fórmula correspondiente</strong> a cada vértice de la figura.</li>
+      <li>Marca los nuevos puntos en el plano cartesiano (imagen = letra prima).</li>
+      <li>Une los nuevos puntos con segmentos para reconstruir la figura rotada.</li>
+    </ol>
+  </div>
+
+  <div class="formula-box">
+    <div class="label">Fórmulas de rotación (centro en el origen)</div>
+    <div class="formula">90° antihorario:  (x, y) → (−y, x)</div>
+    <div class="formula">90° horario:      (x, y) → (y, −x)</div>
+    <div class="formula">180°:             (x, y) → (−x, −y)</div>
+    <div class="formula">270° antihorario: (x, y) → (y, −x)</div>
+    <div class="formula">360°:             (x, y) → (x, y)  ← vuelve al inicio</div>
+  </div>
+
+  <div class="canvas-wrap">
+    <canvas id="c3" width="460" height="320"></canvas>
+  </div>
+
+  <div class="exercise-box">
+    <div class="exercise-header">
+      <div class="exercise-tag">Ejercicio 03</div>
+      <div class="exercise-title">Rotación de un Cuadrilátero</div>
+    </div>
+    <div class="exercise-body">
+      <p>El cuadrado tiene vértices en A(2,1), B(4,1), C(4,3), D(2,3). Rota la figura 90° en sentido antihorario alrededor del origen.</p>
+      <ol>
+        <li>Aplica la fórmula (x, y) → (−y, x) a cada vértice.</li>
+        <li>Lista las coordenadas de la imagen A'B'C'D'.</li>
+        <li>¿En qué cuadrante queda la imagen?</li>
+      </ol>
+      <div class="answer-toggle" onclick="toggle(this)">▶ Ver solución</div>
+      <div class="answer-content">
+        <p>Aplicamos <span class="mono">(x, y) → (−y, x)</span>:</p>
+        <p class="mono">A(2,1) → A'(-1, 2)</p>
+        <p class="mono">B(4,1) → B'(-1, 4)</p>
+        <p class="mono">C(4,3) → C'(-3, 4)</p>
+        <p class="mono">D(2,3) → D'(-3, 2)</p>
+        <p>✔ La imagen A'B'C'D' queda en el <strong>Cuadrante II</strong> (x negativo, y positivo). El cuadrado mantiene su forma y tamaño.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="section" id="s4">
+  <div class="section-header">
+    <div class="color-bar bar-amber"></div>
+    <div>
+      <div class="sec-num">04 / ELEMENTOS</div>
+      <h2>¿Qué Elementos se Necesitan para Realizar una Traslación?</h2>
+    </div>
+  </div>
+
+  <div class="def-box amber">
+    <h4>Elementos fundamentales</h4>
+    <p>Para ejecutar correctamente una traslación se necesitan exactamente tres elementos: la <strong>figura original</strong>, el <strong>vector de traslación</strong> y el <strong>plano cartesiano</strong> donde se trabaja.</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>1. La Figura Original</h3>
+      <p>El conjunto de puntos, vértices o coordenadas que conforman la figura que se va a trasladar. Puede ser un triángulo, cuadrado, polígono, etc.</p>
+    </div>
+    <div class="card">
+      <h3>2. El Vector de Traslación</h3>
+      <p>Escrito como <span class="highlight">(a, b)</span> o &lt;a, b&gt;. Indica cuánto se mueve en x (horizontal) y cuánto en y (vertical).</p>
+    </div>
+    <div class="card">
+      <h3>3. Dirección del Desplazamiento</h3>
+      <p>El signo del vector indica la dirección: <strong>a &gt; 0</strong> → derecha, <strong>a &lt; 0</strong> → izquierda, <strong>b &gt; 0</strong> → arriba, <strong>b &lt; 0</strong> → abajo.</p>
+    </div>
+    <div class="card">
+      <h3>4. El Plano Cartesiano</h3>
+      <p>El sistema de ejes X y Y que sirve como referencia para ubicar los puntos originales y los trasladados.</p>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Elemento</th>
+          <th>Símbolo</th>
+          <th>Función</th>
+          <th>Ejemplo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Figura original</td><td>ABC</td><td>Lo que se va a mover</td><td>Triángulo A(1,2) B(3,2) C(2,4)</td></tr>
+        <tr><td>Vector de traslación</td><td>T(a,b)</td><td>Define el movimiento</td><td>T(4, -1)</td></tr>
+        <tr><td>Componente horizontal</td><td>a</td><td>Cuánto se mueve en X</td><td>+4 (derecha)</td></tr>
+        <tr><td>Componente vertical</td><td>b</td><td>Cuánto se mueve en Y</td><td>-1 (abajo)</td></tr>
+        <tr><td>Imagen resultante</td><td>A'B'C'</td><td>La figura trasladada</td><td>A'(5,1) B'(7,1) C'(6,3)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="exercise-box">
+    <div class="exercise-header">
+      <div class="exercise-tag">Ejercicio 04</div>
+      <div class="exercise-title">Identificación de Elementos</div>
+    </div>
+    <div class="exercise-body">
+      <p>Se tiene el rectángulo R con vértices en P(0,0), Q(5,0), R(5,2), S(0,2) y el vector de traslación T(-3, 4).</p>
+      <ol>
+        <li>Identifica cada elemento de la traslación.</li>
+        <li>¿Hacia dónde se moverá la figura?</li>
+        <li>Calcula las nuevas coordenadas.</li>
+      </ol>
+      <div class="answer-toggle" onclick="toggle(this)">▶ Ver solución</div>
+      <div class="answer-content">
+        <p><strong>Elementos:</strong> Figura = rectángulo PQRS · Vector = T(-3, 4) · a = -3 · b = 4</p>
+        <p><strong>Dirección:</strong> 3 unidades a la <strong>izquierda</strong> y 4 unidades hacia <strong>arriba</strong></p>
+        <p class="mono">P(0,0) → P'(-3, 4)</p>
+        <p class="mono">Q(5,0) → Q'(2, 4)</p>
+        <p class="mono">R(5,2) → R'(2, 6)</p>
+        <p class="mono">S(0,2) → S'(-3, 6)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="section" id="s5">
+  <div class="section-header">
+    <div class="color-bar bar-blue"></div>
+    <div>
+      <div class="sec-num">05 / COORDENADAS</div>
+      <h2>¿Cómo Cambian las Coordenadas de un Punto al Trasladarlo?</h2>
+    </div>
+  </div>
+
+  <div class="def-box">
+    <h4>Regla de transformación</h4>
+    <p>Al trasladar un punto con el vector T(a, b), sus coordenadas cambian de forma muy sencilla: se <strong>suma el valor "a" a la coordenada x</strong> y se <strong>suma el valor "b" a la coordenada y</strong>. Si el valor es negativo, se resta.</p>
+  </div>
+
+  <div class="formula-box">
+    <div class="label">Fórmula de traslación de un punto</div>
+    <div class="formula">Punto original:  P(x, y)</div>
+    <div class="formula">Vector:          T(a, b)</div>
+    <div class="formula">Punto imagen:    P'(x + a,  y + b)</div>
+  </div>
+
+  <div class="card">
+    <h3>Interpretación del vector T(a, b)</h3>
+    <ul class="step-list">
+      <li>Si <strong>a es positivo (+)</strong>: el punto se mueve hacia la <span class="highlight-blue">derecha</span></li>
+      <li>Si <strong>a es negativo (−)</strong>: el punto se mueve hacia la <span class="highlight-red">izquierda</span></li>
+      <li>Si <strong>b es positivo (+)</strong>: el punto se mueve hacia <span class="highlight-green">arriba</span></li>
+      <li>Si <strong>b es negativo (−)</strong>: el punto se mueve hacia <span class="highlight-red">abajo</span></li>
+    </ul>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Punto Original</th><th>Vector T(a,b)</th><th>Cálculo</th><th>Punto Imagen</th><th>Movimiento</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>A(2, 3)</td><td>T(4, 1)</td><td>(2+4, 3+1)</td><td class="highlight">A'(6, 4)</td><td>Derecha 4, Arriba 1</td></tr>
+        <tr><td>B(-1, 5)</td><td>T(3, -2)</td><td>(-1+3, 5-2)</td><td class="highlight">B'(2, 3)</td><td>Derecha 3, Abajo 2</td></tr>
+        <tr><td>C(4, -2)</td><td>T(-5, 3)</td><td>(4-5, -2+3)</td><td class="highlight">C'(-1, 1)</td><td>Izquierda 5, Arriba 3</td></tr>
+        <tr><td>D(0, 0)</td><td>T(-2, -4)</td><td>(0-2, 0-4)</td><td class="highlight">D'(-2,-4)</td><td>Izquierda 2, Abajo 4</td></tr>
+        <tr><td>E(3, 7)</td><td>T(0, -7)</td><td>(3+0, 7-7)</td><td class="highlight">E'(3, 0)</td><td>Solo baja 7</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="exercise-box">
+    <div class="exercise-header">
+      <div class="exercise-tag">Ejercicio 05</div>
+      <div class="exercise-title">Cálculo de Coordenadas Trasladadas</div>
+    </div>
+    <div class="exercise-body">
+      <p>Aplica el vector T(−2, 5) a los siguientes puntos:</p>
+      <ol>
+        <li>M(6, 3)</li>
+        <li>N(0, −4)</li>
+        <li>O(−3, −1)</li>
+        <li>¿Qué le pasa a M si se usa el vector T(0, 0)?</li>
+      </ol>
+      <div class="answer-toggle" onclick="toggle(this)">▶ Ver solución</div>
+      <div class="answer-content">
+        <p class="mono">M(6,3) + T(-2,5) → M'(6-2, 3+5) = M'(4, 8)</p>
+        <p class="mono">N(0,-4) + T(-2,5) → N'(0-2, -4+5) = N'(-2, 1)</p>
+        <p class="mono">O(-3,-1) + T(-2,5) → O'(-3-2, -1+5) = O'(-5, 4)</p>
+        <p>✔ Con T(0,0): <span class="mono">M'(6+0, 3+0) = M'(6,3)</span> → el punto NO se mueve. El vector cero es la traslación identidad.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="section" id="s6">
+  <div class="section-header">
+    <div class="color-bar bar-teal"></div>
+    <div>
+      <div class="sec-num">06 / PROCEDIMIENTO</div>
+      <h2>¿Cómo se Traslada una Figura en el Plano Cartesiano?</h2>
+    </div>
+  </div>
+
+  <div class="def-box teal">
+    <h4>Principio clave</h4>
+    <p>Para trasladar una figura completa, se aplica el mismo vector de traslación a <strong>TODOS y CADA UNO</strong> de sus vértices. Luego se unen los nuevos vértices con segmentos de la misma forma que la figura original.</p>
+  </div>
+
+  <div class="card">
+    <h3>Paso a paso para trasladar una figura</h3>
+    <ol class="step-list">
+      <li>Traza el plano cartesiano con sus ejes X y Y claramente marcados.</li>
+      <li>Ubica y marca <strong>todos los vértices</strong> de la figura original en el plano.</li>
+      <li>Aplica el vector T(a, b) sumando "a" a cada coordenada X y "b" a cada coordenada Y.</li>
+      <li>Marca los nuevos vértices (A', B', C', etc.) en el plano con otro color.</li>
+      <li>Une los nuevos vértices con líneas para reconstruir la figura imagen.</li>
+      <li>Verifica que la imagen sea congruente con la original (misma forma y tamaño).</li>
+    </ol>
+  </div>
+
+  <div class="canvas-wrap">
+    <canvas id="c6" width="460" height="320"></canvas>
+  </div>
+
+  <div class="card">
+    <h3>Tipos de traslación según el vector</h3>
+    <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:4px;">
+      <span class="info-pill pill-blue">T(+a, 0) → Solo derecha</span>
+      <span class="info-pill pill-red">T(-a, 0) → Solo izquierda</span>
+      <span class="info-pill pill-green">T(0, +b) → Solo arriba</span>
+      <span class="info-pill pill-amber">T(0, -b) → Solo abajo</span>
+      <span class="info-pill pill-purple">T(+a, +b) → Diagonal derecha-arriba</span>
+      <span class="info-pill pill-teal">T(-a, -b) → Diagonal izquierda-abajo</span>
+    </div>
+  </div>
+
+  <div class="exercise-box">
+    <div class="exercise-header">
+      <div class="exercise-tag">Ejercicio 06</div>
+      <div class="exercise-title">Traslación Completa de Figura</div>
+    </div>
+    <div class="exercise-body">
+      <p>El triángulo TUV tiene vértices T(−4, 1), U(−1, 1) y V(−2, 4). Aplica la traslación T(5, −3).</p>
+      <ol>
+        <li>Calcula las coordenadas de T'U'V'.</li>
+        <li>¿En qué cuadrante queda la imagen?</li>
+        <li>¿Cambia el perímetro del triángulo?</li>
+      </ol>
+      <div class="answer-toggle" onclick="toggle(this)">▶ Ver solución</div>
+      <div class="answer-content">
+        <p class="mono">T(-4,1) → T'(-4+5, 1-3) = T'(1, -2)</p>
+        <p class="mono">U(-1,1) → U'(-1+5, 1-3) = U'(4, -2)</p>
+        <p class="mono">V(-2,4) → V'(-2+5, 4-3) = V'(3, 1)</p>
+        <p>✔ La imagen queda en el <strong>Cuadrante IV</strong> mayormente (x positivo, y negativo).</p>
+        <p>✔ El perímetro <strong>NO cambia</strong>. La traslación es una isometría: conserva todas las medidas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="section" id="s7">
+  <div class="section-header">
+    <div class="color-bar bar-purple"></div>
+    <div>
+      <div class="sec-num">07 / ÁNGULOS</div>
+      <h2>¿Qué Significa Rotar una Figura 90°, 180° y 360°?</h2>
+    </div>
+  </div>
+
+  <div class="def-box purple">
+    <h4>Grados de rotación</h4>
+    <p>El ángulo de rotación indica <strong>cuánto gira la figura</strong> alrededor del centro de rotación. Los más comunes en geometría son 90°, 180°, 270° y 360°. Cada uno produce un efecto diferente en las coordenadas de los puntos.</p>
+  </div>
+
+  <div style="display:grid; gap:12px; margin:16px 0;">
+    <div class="rot-card" style="border-color: rgba(110,62,245,0.4)">
+      <div class="rot-card-header" style="background:rgba(110,62,245,0.1); color:#a78bfa;">
+        <span style="font-size:20px; font-weight:800;">90°</span>
+        <span>Cuarto de vuelta</span>
+      </div>
+      <div class="rot-card-body">
+        <p>La figura gira un cuarto de vuelta completa. Queda "de lado".</p>
+        <span class="mono">Antihorario: (x, y) → (−y, x)</span>
+        <span class="mono">Horario:     (x, y) → (y, −x)</span>
+        <p style="margin-top:8px;">El punto A(3,1) rotado 90° antihorario → A'(−1, 3)</p>
+      </div>
+    </div>
+
+    <div class="rot-card" style="border-color: rgba(26,108,245,0.4)">
+      <div class="rot-card-header" style="background:rgba(26,108,245,0.1); color:#58a6ff;">
+        <span style="font-size:20px; font-weight:800;">180°</span>
+        <span>Media vuelta</span>
+      </div>
+      <div class="rot-card-body">
+        <p>La figura queda "al revés" (girada media vuelta). Es equivalente a reflejarse en ambos ejes.</p>
+        <span class="mono">Fórmula única: (x, y) → (−x, −y)</span>
+        <p style="margin-top:8px;">El punto A(3,1) rotado 180° → A'(−3, −1)</p>
+        <p>La rotación de 180° es la misma en cualquier dirección (horario = antihorario).</p>
+      </div>
+    </div>
+
+    <div class="rot-card" style="border-color: rgba(15,157,143,0.4)">
+      <div class="rot-card-header" style="background:rgba(15,157,143,0.1); color:#3fcdc5;">
+        <span style="font-size:20px; font-weight:800;">270°</span>
+        <span>Tres cuartos de vuelta</span>
+      </div>
+      <div class="rot-card-body">
+        <p>Equivale a girar 90° en la dirección contraria.</p>
+        <span class="mono">Antihorario: (x, y) → (y, −x)</span>
+        <span class="mono">Horario:     (x, y) → (−y, x)</span>
+        <p style="margin-top:8px;">El punto A(3,1) rotado 270° antihorario → A'(1, −3)</p>
+      </div>
+    </div>
+
+    <div class="rot-card" style="border-color: rgba(46,125,50,0.4)">
+      <div class="rot-card-header" style="background:rgba(46,125,50,0.1); color:#4caf50;">
+        <span style="font-size:20px; font-weight:800;">360°</span>
+        <span>Vuelta completa</span>
+      </div>
+      <div class="rot-card-body">
+        <p>La figura regresa exactamente a su posición original. Es una rotación completa.</p>
+        <span class="mono">Fórmula: (x, y) → (x, y)   ← sin cambio</span>
+        <p style="margin-top:8px;">El punto A(3,1) rotado 360° → A'(3, 1) (mismo punto)</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="canvas-wrap">
+    <canvas id="c7" width="460" height="320"></canvas>
+  </div>
+
+  <div class="exercise-box">
+    <div class="exercise-header">
+      <div class="exercise-tag">Ejercicio 07</div>
+      <div class="exercise-title">Rotaciones en Todos los Ángulos</div>
+    </div>
+    <div class="exercise-body">
+      <p>El triángulo tiene vértices A(1,0), B(4,0), C(4,3). Aplica cada rotación alrededor del origen.</p>
+      <ol>
+        <li>Rotación 90° antihorario</li>
+        <li>Rotación 180°</li>
+        <li>Rotación 270° antihorario</li>
+        <li>Rotación 360°</li>
+      </ol>
+      <div class="answer-toggle" onclick="toggle(this)">▶ Ver solución</div>
+      <div class="answer-content">
+        <p><strong>90° antihorario (x,y)→(-y,x):</strong></p>
+        <p class="mono">A(1,0)→A'(0,1)  B(4,0)→B'(0,4)  C(4,3)→C'(-3,4)</p>
+        <p><strong>180° (x,y)→(-x,-y):</strong></p>
+        <p class="mono">A(1,0)→A'(-1,0)  B(4,0)→B'(-4,0)  C(4,3)→C'(-4,-3)</p>
+        <p><strong>270° antihorario (x,y)→(y,-x):</strong></p>
+        <p class="mono">A(1,0)→A'(0,-1)  B(4,0)→B'(0,-4)  C(4,3)→C'(3,-4)</p>
+        <p><strong>360° (x,y)→(x,y):</strong></p>
+        <p class="mono">A(1,0)→A'(1,0)  B(4,0)→B'(4,0)  C(4,3)→C'(4,3)  ← Sin cambio</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="section" id="s8">
+  <div class="section-header">
+    <div class="color-bar bar-amber"></div>
+    <div>
+      <div class="sec-num">08 / DIRECCIÓN</div>
+      <h2>¿Qué Dirección Puede Tener la Rotación de una Figura?</h2>
+    </div>
+  </div>
+
+  <div class="def-box amber">
+    <h4>Las dos direcciones de rotación</h4>
+    <p>La rotación puede ocurrir en dos sentidos: <strong>antihorario</strong> (positivo, contrario al reloj) y <strong>horario</strong> (negativo, igual que el reloj). La dirección afecta directamente las coordenadas resultantes.</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3 style="color: #3fcdc5">↺ Antihorario (Positivo)</h3>
+      <p>También llamado <strong>sentido levógiro</strong> o CCW (Counter-Clockwise). El ángulo se considera <strong>positivo</strong> (+90°, +180°...).</p>
+      <p>Si imaginas un reloj, la figura gira en la dirección <em>contraria</em> a las manecillas.</p>
+      <div class="formula-box" style="margin-top:10px;">
+        <div class="formula" style="font-size:13px;">90° antihorario: (x,y)→(−y, x)</div>
+      </div>
+    </div>
+    <div class="card">
+      <h3 style="color: #f0b429">↻ Horario (Negativo)</h3>
+      <p>También llamado <strong>sentido dextrógiro</strong> o CW (Clockwise). El ángulo se considera <strong>negativo</strong> (−90°, −180°...).</p>
+      <p>Si imaginas un reloj, la figura gira en la <em>misma</em> dirección que las manecillas.</p>
+      <div class="formula-box" style="margin-top:10px;">
+        <div class="formula" style="font-size:13px;">90° horario:    (x,y)→(y, −x)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Ángulo</th><th>Antihorario (CCW)</th><th>Horario (CW)</th><th>¿Son iguales?</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>90°</td><td>(x,y) → (−y, x)</td><td>(x,y) → (y, −x)</td><td style="color:#ff6b6b">No</td></tr>
+        <tr><td>180°</td><td>(x,y) → (−x, −y)</td><td>(x,y) → (−x, −y)</td><td style="color:#4caf50">Sí</td></tr>
+        <tr><td>270°</td><td>(x,y) → (y, −x)</td><td>(x,y) → (−y, x)</td><td style="color:#ff6b6b">No</td></tr>
+        <tr><td>360°</td><td>(x,y) → (x, y)</td><td>(x,y) → (x, y)</td><td style="color:#4caf50">Sí</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="canvas-wrap">
+    <canvas id="c8" width="460" height="300"></canvas>
+  </div>
+
+  <div class="key-point" style="margin-top:16px">
+    <div class="key-dot dot-amber"></div>
+    <div><strong>Dato clave:</strong> 90° horario es exactamente igual a 270° antihorario, y viceversa. Son equivalentes porque juntos suman 360°.</div>
+  </div>
+
+  <div class="exercise-box">
+    <div class="exercise-header">
+      <div class="exercise-tag">Ejercicio 08</div>
+      <div class="exercise-title">Comparación de Direcciones</div>
+    </div>
+    <div class="exercise-body">
+      <p>El punto P(5, 2) se rota 90° alrededor del origen.</p>
+      <ol>
+        <li>¿Cuál es P' si la rotación es antihoraria?</li>
+        <li>¿Cuál es P' si la rotación es horaria?</li>
+        <li>¿Son iguales ambos resultados? ¿Por qué?</li>
+      </ol>
+      <div class="answer-toggle" onclick="toggle(this)">▶ Ver solución</div>
+      <div class="answer-content">
+        <p><strong>Antihorario 90°:</strong> <span class="mono">(x,y)→(-y,x) → P'(-2, 5)</span></p>
+        <p><strong>Horario 90°:</strong> <span class="mono">(x,y)→(y,-x) → P'(2, -5)</span></p>
+        <p>✔ <strong>NO son iguales</strong>. La dirección importa: P'(-2,5) está en el Cuadrante II mientras que P'(2,-5) está en el Cuadrante IV. Ambos están a la misma distancia del origen, pero en posiciones completamente distintas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="section" id="s9">
+  <div class="section-header">
+    <div class="color-bar bar-green"></div>
+    <div>
+      <div class="sec-num">09 / PROPIEDADES</div>
+      <h2>¿La Rotación Cambia el Tamaño o la Forma de una Figura?</h2>
+    </div>
+  </div>
+
+  <div class="def-box green">
+    <h4>Respuesta directa</h4>
+    <p><strong>NO.</strong> La rotación <strong>NO cambia ni el tamaño ni la forma</strong> de la figura. La rotación es una transformación isométrica (o isometría), lo que significa que conserva todas las medidas de la figura original. Solo cambia la posición y orientación de la figura en el plano.</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>Lo que la rotación CONSERVA ✔</h3>
+      <div class="key-point">
+        <div class="key-dot dot-green"></div>
+        <div><strong>Longitud de los lados:</strong> Cada lado mantiene su medida exacta.</div>
+      </div>
+      <div class="key-point">
+        <div class="key-dot dot-green"></div>
+        <div><strong>Ángulos internos:</strong> Todos los ángulos permanecen iguales.</div>
+      </div>
+      <div class="key-point">
+        <div class="key-dot dot-green"></div>
+        <div><strong>Área y perímetro:</strong> Las medidas de la superficie no cambian.</div>
+      </div>
+      <div class="key-point">
+        <div class="key-dot dot-green"></div>
+        <div><strong>Congruencia:</strong> Original e imagen son figuras congruentes.</div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Lo que la rotación SÍ cambia ✘</h3>
+      <div class="key-point">
+        <div class="key-dot dot-red"></div>
+        <div><strong>Posición:</strong> Los puntos están en lugares distintos del plano.</div>
+      </div>
+      <div class="key-point">
+        <div class="key-dot dot-red"></div>
+        <div><strong>Orientación:</strong> La figura puede quedar "girada" respecto al original.</div>
+      </div>
+      <div class="key-point">
+        <div class="key-dot dot-red"></div>
+        <div><strong>Coordenadas:</strong> Los valores numéricos de los puntos cambian.</div>
+      </div>
+      <div class="key-point">
+        <div class="key-dot dot-red"></div>
+        <div><strong>Cuadrante:</strong> La figura puede quedar en otro cuadrante del plano.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="def-box green" style="margin:16px 0">
+    <h4>¿Qué es una Isometría?</h4>
+    <p>Una <strong>isometría</strong> es cualquier transformación que conserva las distancias entre todos los puntos. Tanto la traslación como la rotación (y también la reflexión) son isometrías. Esto significa que la figura original y la imagen siempre serán figuras <strong>congruentes</strong> (igual forma e igual tamaño).</p>
+  </div>
+
+  <div class="canvas-wrap">
+    <canvas id="c9" width="460" height="300"></canvas>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Transformación</th><th>Cambia posición</th><th>Cambia forma</th><th>Cambia tamaño</th><th>Es isometría</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Traslación</td><td style="color:#4caf50">✔ Sí</td><td style="color:#ff6b6b">✘ No</td><td style="color:#ff6b6b">✘ No</td><td style="color:#4caf50">✔ Sí</td></tr>
+        <tr><td>Rotación</td><td style="color:#4caf50">✔ Sí</td><td style="color:#ff6b6b">✘ No</td><td style="color:#ff6b6b">✘ No</td><td style="color:#4caf50">✔ Sí</td></tr>
+        <tr><td>Reflexión</td><td style="color:#4caf50">✔ Sí</td><td style="color:#ff6b6b">✘ No</td><td style="color:#ff6b6b">✘ No</td><td style="color:#4caf50">✔ Sí</td></tr>
+        <tr><td>Homotecia (escala)</td><td style="color:#4caf50">✔ Sí</td><td style="color:#ff6b6b">✘ No</td><td style="color:#4caf50">✔ Sí</td><td style="color:#ff6b6b">✘ No</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="exercise-box">
+    <div class="exercise-header">
+      <div class="exercise-tag">Ejercicio 09</div>
+      <div class="exercise-title">Verificación de Propiedades</div>
+    </div>
+    <div class="exercise-body">
+      <p>El cuadrado Q tiene vértices en A(0,0), B(3,0), C(3,3), D(0,3). Se rota 90° antihorario alrededor del origen.</p>
+      <ol>
+        <li>Calcula las coordenadas de la imagen.</li>
+        <li>Calcula el perímetro de Q y de Q' (imagen). ¿Son iguales?</li>
+        <li>Calcula el área de Q y de Q'. ¿Son iguales?</li>
+        <li>¿Qué concluyes sobre la rotación?</li>
+      </ol>
+      <div class="answer-toggle" onclick="toggle(this)">▶ Ver solución</div>
+      <div class="answer-content">
+        <p><strong>Aplicando (x,y)→(-y,x):</strong></p>
+        <p class="mono">A(0,0)→A'(0,0)  B(3,0)→B'(0,3)  C(3,3)→C'(-3,3)  D(0,3)→D'(-3,0)</p>
+        <p><strong>Perímetro original Q:</strong> 4 × 3 = <strong>12 unidades</strong></p>
+        <p><strong>Perímetro imagen Q':</strong> cada lado A'B', B'C', C'D', D'A' mide 3 → <strong>12 unidades</strong> ✔</p>
+        <p><strong>Área original Q:</strong> 3 × 3 = <strong>9 u²</strong></p>
+        <p><strong>Área imagen Q':</strong> 3 × 3 = <strong>9 u²</strong> ✔</p>
+        <p>✔ <strong>Conclusión:</strong> La rotación no cambia ni el perímetro ni el área. La figura original y su imagen son <strong>congruentes</strong>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Guía elaborada para debate de matemáticas · Traslación y Rotación en el Plano Cartesiano · Todos los conceptos cubiertos con definiciones, fórmulas y ejercicios resueltos.
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
